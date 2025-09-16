@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Tourist Agency - Your Dream Destination Awaits</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <span>Travel Tourist Agency</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                <li><a href="#guide" class="nav-link">Guide</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <button class="btn-login" onclick="showLoginModal()">Login</button>
+                <button class="btn-signup" onclick="showSignupModal()">Sign Up</button>
+                <div class="user-menu" style="display: none;">
+                    <button class="btn-profile" onclick="showProfileModal()">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Amazing Places</h1>
+            <p>Plan your perfect vacation with our expert travel services</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="showSignupModal()">Start Your Journey</button>
+                <button class="btn-secondary" onclick="scrollToDestinations()">Explore Destinations</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <a href="categories.html?category=adventure" class="floating-card card-1">
+                        <i class="fas fa-mountain"></i>
+                        <span>Adventure</span>
+                    </a>
+                    <a href="categories.html?category=beach" class="floating-card card-2">
+                        <i class="fas fa-umbrella-beach"></i>
+                        <span>Beach</span>
+                    </a>
+                    <a href="categories.html?category=city" class="floating-card card-3">
+                        <i class="fas fa-city"></i>
+                        <span>City</span>
+                    </a>
+                    <a href="categories.html?category=nature" class="floating-card card-4">
+                        <i class="fas fa-tree"></i>
+                        <span>Nature</span>
+                    </a>
+                </div>
+                <div class="hero-graphic">
+                    <div class="world-map">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <h2>Popular Destinations</h2>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=1" alt="Paris" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Paris, France</h3>
+                        <p>City of Lights and Romance</p>
+                        <div class="price">From $899</div>
+                        <button class="btn-card" onclick="openBookingModal('Paris', '$899')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=2" alt="Tokyo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Tokyo, Japan</h3>
+                        <p>Modern Metropolis with Ancient Traditions</p>
+                        <div class="price">From $1,299</div>
+                        <button class="btn-card" onclick="openBookingModal('Tokyo', '$1,299')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=3" alt="Bali" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Tropical Paradise</p>
+                        <div class="price">From $699</div>
+                        <button class="btn-card" onclick="openBookingModal('Bali', '$699')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=4" alt="New York" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>New York, USA</h3>
+                        <p>The City That Never Sleeps</p>
+                        <div class="price">From $799</div>
+                        <button class="btn-card" onclick="openBookingModal('New York', '$799')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=5" alt="London" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>London, UK</h3>
+                        <p>Historic Capital with Royal Heritage</p>
+                        <div class="price">From $1,199</div>
+                        <button class="btn-card" onclick="openBookingModal('London', '$1,199')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=6" alt="Dubai" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Dubai, UAE</h3>
+                        <p>Modern Luxury and Desert Adventures</p>
+                        <div class="price">From $1,499</div>
+                        <button class="btn-card" onclick="openBookingModal('Dubai, UAE', '$1,499')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=7" alt="Sydney" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Sydney, Australia</h3>
+                        <p>Harbor City with Iconic Landmarks</p>
+                        <div class="price">From $1,399</div>
+                        <button class="btn-card" onclick="openBookingModal('Sydney, Australia', '$1,399')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=8" alt="Rome" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Rome, Italy</h3>
+                        <p>Eternal City of Ancient History</p>
+                        <div class="price">From $999</div>
+                        <button class="btn-card" onclick="openBookingModal('Rome, Italy', '$999')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=9" alt="Barcelona" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Barcelona, Spain</h3>
+                        <p>Art, Architecture, and Mediterranean Vibes</p>
+                        <div class="price">From $899</div>
+                        <button class="btn-card" onclick="openBookingModal('Barcelona, Spain', '$899')">Book Now</button>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://picsum.photos/500/300?random=10" alt="Thailand" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yNTAgMTAwQzI3NS4yMjkgMTAwIDI5NSAxMTkuNzcxIDI5NSAxNDVDMjk1IDE3MC4yMjkgMjc1LjIyOSAxOTAgMjUwIDE5MEMyMjQuNzcxIDE5MCAyMDUgMTcwLjIyOSAyMDUgMTQ1QzIwNSAxMTkuNzcxIDIyNC43NzEgMTAwIDI1MCAxMDBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjI1MCIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                    <div class="card-content">
+                        <h3>Bangkok, Thailand</h3>
+                        <p>Golden Temples and Street Food Paradise</p>
+                        <div class="price">From $599</div>
+                        <button class="btn-card" onclick="openBookingModal('Bangkok, Thailand', '$599')">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Guide Section -->
+    <section id="guide" class="guide">
+        <div class="container">
+            <h2>Tourist Guide & Tips</h2>
+            <p class="section-subtitle">Essential information to make your travel experience smooth and memorable</p>
+            
+            <div class="guide-grid">
+                <div class="guide-category">
+                    <div class="guide-header">
+                        <i class="fas fa-passport"></i>
+                        <h3>Travel Documents</h3>
+                    </div>
+                    <div class="guide-content">
+                        <ul>
+                            <li><strong>Passport:</strong> Valid for at least 6 months</li>
+                            <li><strong>Visa:</strong> Check requirements for your destination</li>
+                            <li><strong>Travel Insurance:</strong> Essential for medical coverage</li>
+                            <li><strong>Flight Tickets:</strong> Print or digital copies</li>
+                            <li><strong>Hotel Confirmations:</strong> Keep booking references</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-category">
+                    <div class="guide-header">
+                        <i class="fas fa-suitcase"></i>
+                        <h3>Packing Tips</h3>
+                    </div>
+                    <div class="guide-content">
+                        <ul>
+                            <li><strong>Weather Check:</strong> Research destination climate</li>
+                            <li><strong>Essentials:</strong> Medications, chargers, adapters</li>
+                            <li><strong>Clothing:</strong> Mix and match outfits</li>
+                            <li><strong>Documents:</strong> Copies in separate bags</li>
+                            <li><strong>Weight Limit:</strong> Check airline restrictions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-category">
+                    <div class="guide-header">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Money & Budget</h3>
+                    </div>
+                    <div class="guide-content">
+                        <ul>
+                            <li><strong>Currency:</strong> Exchange before departure</li>
+                            <li><strong>Cards:</strong> Inform bank of travel plans</li>
+                            <li><strong>Cash:</strong> Keep emergency money</li>
+                            <li><strong>Budget:</strong> Plan daily expenses</li>
+                            <li><strong>Tips:</strong> Research local tipping customs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-category">
+                    <div class="guide-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safety & Security</h3>
+                    </div>
+                    <div class="guide-content">
+                        <ul>
+                            <li><strong>Research:</strong> Check travel advisories</li>
+                            <li><strong>Emergency:</strong> Know local emergency numbers</li>
+                            <li><strong>Valuables:</strong> Use hotel safes</li>
+                            <li><strong>Copies:</strong> Keep document copies safe</li>
+                            <li><strong>Communication:</strong> Share itinerary with family</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-category">
+                    <div class="guide-header">
+                        <i class="fas fa-language"></i>
+                        <h3>Language & Culture</h3>
+                    </div>
+                    <div class="guide-content">
+                        <ul>
+                            <li><strong>Basic Phrases:</strong> Learn common greetings</li>
+                            <li><strong>Translation Apps:</strong> Download offline versions</li>
+                            <li><strong>Cultural Etiquette:</strong> Respect local customs</li>
+                            <li><strong>Dress Code:</strong> Follow religious/cultural norms</li>
+                            <li><strong>Photography:</strong> Ask permission before taking photos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-category">
+                    <div class="guide-header">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Technology & Apps</h3>
+                    </div>
+                    <div class="guide-content">
+                        <ul>
+                            <li><strong>Maps:</strong> Download offline maps</li>
+                            <li><strong>Translation:</strong> Google Translate app</li>
+                            <li><strong>Currency:</strong> XE Currency converter</li>
+                            <li><strong>Weather:</strong> Local weather apps</li>
+                            <li><strong>Roaming:</strong> Check data plans</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-tips">
+                <h3>Pro Traveler Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Arrive Early</h4>
+                        <p>Reach airports 2-3 hours before international flights</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-camera"></i>
+                        <h4>Capture Memories</h4>
+                        <p>Take photos but also enjoy the moment</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-heart"></i>
+                        <h4>Stay Flexible</h4>
+                        <p>Be open to spontaneous adventures</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Meet Locals</h4>
+                        <p>Connect with people for authentic experiences</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="window.location.href='flights.html'">
+                    <i class="fas fa-plane"></i>
+                    <h3>Flight Booking</h3>
+                    <p>Find the best flight deals worldwide</p>
+                </div>
+                <div class="service-card" onclick="window.location.href='hotels.html'">
+                    <i class="fas fa-hotel"></i>
+                    <h3>Hotel Reservations</h3>
+                    <p>Luxury and budget-friendly accommodations</p>
+                </div>
+                <div class="service-card" onclick="window.location.href='tours.html'">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Tour Packages</h3>
+                    <p>Curated travel experiences</p>
+                </div>
+                <div class="service-card" onclick="window.location.href='food.html'">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Food & Dining</h3>
+                    <p>Local cuisine experiences and restaurant reservations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Travel Tourist Agency</h2>
+                    <p>We are passionate about creating unforgettable travel experiences. With over 10 years of expertise in the travel industry, we help you discover the world's most beautiful destinations.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>50K+</h3>
+                            <p>Happy Travelers</p>
+                        </div>
+                        <div class="stat">
+                            <h3>100+</h3>
+                            <p>Destinations</p>
+                        </div>
+                        <div class="stat">
+                            <h3>24/7</h3>
+                            <p>Customer Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://picsum.photos/600/400?random=about" alt="Travel team" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0zMDAgMTIwQzMzMC4xNTQgMTIwIDM1NSAxNDQuODQ2IDM1NSAxNzVDMzU1IDIwNS4xNTQgMzMwLjE1NCAyMzAgMzAwIDIzMEMyNjkuODQ2IDIzMCAyNDUgMjA1LjE1NCAyNDUgMTc1QzI0NSAxNDQuODQ2IDI2OS44NDYgMTIwIDMwMCAxMjBaIiBmaWxsPSIjNjU2NzZGIi8+Cjx0ZXh0IHg9IjMwMCIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjU2NzZGIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPgo='">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 7989744998</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>saitejagandu123@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Address</h3>
+                            <p>8-21-31,Lectures Colony,Tenali,Andhra Pradesh,India</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Travel Tourist Agency</h3>
+                    <p>Making your travel dreams come true</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Travel Tourist Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p class="form-switch">
+                    Don't have an account? <a href="#" onclick="switchToSignup()">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Create Your Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+                <p class="form-switch">
+                    Already have an account? <a href="#" onclick="switchToLogin()">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content booking-modal-content">
+            <span class="close" onclick="closeModal('bookingModal')">&times;</span>
+            <h2>Book Your Trip</h2>
+            <div class="booking-destination">
+                <h3 id="bookingDestination">Destination</h3>
+                <p id="bookingPrice">Price</p>
+            </div>
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingName">Full Name</label>
+                        <input type="text" id="bookingName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingEmail">Email</label>
+                        <input type="email" id="bookingEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingPhone">Phone Number</label>
+                        <input type="tel" id="bookingPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingTravelers">Number of Travelers</label>
+                        <select id="bookingTravelers" required>
+                            <option value="">Select</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5+">5+ People</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingCheckIn">Check-in Date</label>
+                        <input type="date" id="bookingCheckIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingCheckOut">Check-out Date</label>
+                        <input type="date" id="bookingCheckOut" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bookingSpecialRequests">Special Requests</label>
+                    <textarea id="bookingSpecialRequests" rows="3" placeholder="Any special requirements or requests..."></textarea>
+                </div>
+                <div class="booking-summary">
+                    <div class="summary-item">
+                        <span>Base Price:</span>
+                        <span id="summaryBasePrice">$0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Travelers:</span>
+                        <span id="summaryTravelers">0</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Price:</span>
+                        <span id="summaryTotalPrice">$0</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Confirm Booking</button>
+                <p class="booking-note">
+                    <i class="fas fa-info-circle"></i>
+                    You will receive a confirmation email with payment details within 24 hours.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content profile-modal-content">
+            <span class="close" onclick="closeModal('profileModal')">&times;</span>
+            <div class="profile-header">
+                <h2>My Profile</h2>
+                <div class="profile-tabs">
+                    <button class="tab-btn active" onclick="switchTab('profile')">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('bookings')">
+                        <i class="fas fa-calendar-check"></i> My Bookings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profileTab" class="tab-content active">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                        <button class="btn-edit-avatar">Change Photo</button>
+                    </div>
+                    <div class="profile-details">
+                        <h3 id="profileName">John Doe</h3>
+                        <p id="profileEmail">john@example.com</p>
+                        <p id="profilePhone">+1 (555) 123-4567</p>
+                        <p id="profileMemberSince">Member since: January 2024</p>
+                    </div>
+                </div>
+                
+                <form id="profileForm" class="profile-form">
+                    <h4>Edit Profile Information</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileFormName">Full Name</label>
+                            <input type="text" id="profileFormName" value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileFormEmail">Email</label>
+                            <input type="email" id="profileFormEmail" value="john@example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileFormPhone">Phone Number</label>
+                            <input type="tel" id="profileFormPhone" value="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileFormBirthday">Date of Birth</label>
+                            <input type="date" id="profileFormBirthday" value="1990-01-15">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileFormAddress">Address</label>
+                        <textarea id="profileFormAddress" rows="2" placeholder="Your address...">123 Main Street, City, State 12345</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileFormPreferences">Travel Preferences</label>
+                        <textarea id="profileFormPreferences" rows="3" placeholder="Tell us about your travel preferences...">I love adventure travel and cultural experiences. Prefer eco-friendly accommodations.</textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Update Profile</button>
+                </form>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookingsTab" class="tab-content">
+                <div class="bookings-header">
+                    <h3>My Bookings</h3>
+                    <div class="bookings-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalBookings">3</span>
+                            <span class="stat-label">Total Bookings</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="upcomingTrips">2</span>
+                            <span class="stat-label">Upcoming Trips</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bookings-list" id="bookingsList">
+                    <!-- Bookings will be populated by JavaScript -->
+                </div>
+                
+                <div class="no-bookings" id="noBookings" style="display: none;">
+                    <i class="fas fa-calendar-times"></i>
+                    <h4>No Bookings Yet</h4>
+                    <p>Start exploring amazing destinations and book your first trip!</p>
+                    <button class="btn-primary" onclick="closeModal('profileModal')">Browse Destinations</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+</body>
+</html>

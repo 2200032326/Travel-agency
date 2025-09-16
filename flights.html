@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Services - Travel Tourist Agency</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <span>Travel Tourist Agency</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#destinations" class="nav-link">Destinations</a></li>
+                <li><a href="index.html#guide" class="nav-link">Guide</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <button class="btn-login" onclick="showLoginModal()">Login</button>
+                <button class="btn-signup" onclick="showSignupModal()">Sign Up</button>
+                <div class="nav-menu" style="display: none;">
+                    <button class="btn-profile" onclick="showProfileModal()">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Service Header -->
+    <section class="service-header">
+        <div class="container">
+            <div class="service-breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="index.html#services">Services</a>
+                <span>/</span>
+                <span>Flight Services</span>
+            </div>
+            <h1>Flight Services</h1>
+            <p>Book your perfect flight with our comprehensive flight booking services</p>
+        </div>
+    </section>
+
+    <!-- Flight Search -->
+    <section class="flight-search">
+        <div class="container">
+            <div class="search-form">
+                <h2>Find Your Perfect Flight</h2>
+                <form class="flight-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" placeholder="Departure city" required>
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" placeholder="Destination city" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Departure Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Return Date</label>
+                            <input type="date">
+                        </div>
+                        <div class="form-group">
+                            <label>Passengers</label>
+                            <select>
+                                <option>1 Passenger</option>
+                                <option>2 Passengers</option>
+                                <option>3 Passengers</option>
+                                <option>4+ Passengers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Search Flights</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flight Features -->
+    <section class="flight-features">
+        <div class="container">
+            <h2>Why Choose Our Flight Services?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-plane"></i>
+                    <h3>Best Prices</h3>
+                    <p>We compare prices from multiple airlines to find you the best deals</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support for all your flight needs</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Booking</h3>
+                    <p>Safe and secure booking process with instant confirmation</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-undo"></i>
+                    <h3>Easy Cancellation</h3>
+                    <p>Flexible cancellation and rebooking options</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Airlines -->
+    <section class="airlines">
+        <div class="container">
+            <h2>Partner Airlines</h2>
+            <div class="airlines-grid">
+                <div class="airline-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=100&fit=crop" alt="Airline 1">
+                    <h3>Sky Airlines</h3>
+                    <p>Premium international flights</p>
+                </div>
+                <div class="airline-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=100&fit=crop" alt="Airline 2">
+                    <h3>Global Wings</h3>
+                    <p>Domestic and regional flights</p>
+                </div>
+                <div class="airline-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=100&fit=crop" alt="Airline 3">
+                    <h3>Ocean Air</h3>
+                    <p>Budget-friendly options</p>
+                </div>
+                <div class="airline-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=100&fit=crop" alt="Airline 4">
+                    <h3>Mountain Express</h3>
+                    <p>Adventure and scenic routes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Services -->
+    <section class="back-to-services">
+        <div class="container">
+            <a href="index.html#services" class="btn-primary">
+                <i class="fas fa-arrow-left"></i> Back to All Services
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Travel Tourist Agency</h3>
+                    <p>Your gateway to amazing adventures around the world</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#destinations">Destinations</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@travelagency.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Travel Street, Adventure City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Travel Tourist Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Include the same modals from index.html -->
+    <script src="script.js"></script>
+</body>
+</html>
